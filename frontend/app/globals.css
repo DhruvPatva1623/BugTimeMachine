@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", monospace;
+
+  --color-ember-300: oklch(0.86 0.09 70);
+  --color-ember-400: oklch(0.79 0.13 58);
+  --color-ember-500: oklch(0.71 0.17 47);
+  --color-ember-600: oklch(0.61 0.17 40);
+
+  --color-ink-950: #0b0a08;
+  --color-ink-900: #12100d;
+  --color-ink-800: #191612;
+  --color-ink-700: #232019;
+  --color-ink-600: #2f2a22;
+
+  --shadow-card:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1px 1px -0.5px rgb(0 0 0 / 0.5),
+    0 3px 3px -1.5px rgb(0 0 0 / 0.4),
+    0 6px 6px -3px rgb(0 0 0 / 0.3);
+  --shadow-pop:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 10px 30px -10px rgb(0 0 0 / 0.8);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-neutral-300);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--color-ember-500) 40%, transparent);
+    color: white;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+}
+
+@layer components {
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mask-x-fade {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .mask-b-fade {
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 85%);
+  }
+
+  .text-ember-glow {
+    text-shadow: 0 0 40px color-mix(in oklch, var(--color-ember-500) 45%, transparent);
+  }
+
+  .ring-hairline {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+}
