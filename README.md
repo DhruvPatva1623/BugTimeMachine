@@ -20,8 +20,22 @@ src/bugtime/
 infra/         AWS CDK stack: KMS, S3, DynamoDB, SQS+DLQ, indexer, SNS, IAM policies, alarms
 examples/sample-app/   SAM app with three planted bugs (KeyError, ValueError, ZeroDivisionError)
 scripts/       deploy.ps1, trigger-bugs.ps1, destroy.ps1, vendor_sample.py
-tests/         47 offline tests (moto fakes AWS; no account needed)
+dashboard/     zero-dependency web dashboard (inbox, snapshot + replay, replays, privacy ledger)
+               [dashboard/README.md](dashboard/README.md)
+tests/         48 offline tests (moto fakes AWS; no account needed)
 ```
+
+## Dashboard (local demo)
+
+```powershell
+uv run python dashboard/server.py     # http://localhost:5173 — no install, no build step
+```
+
+Open the crash inbox, inspect a sanitized snapshot with inline redaction marks, and run the
+replay flow. Today the local server serves a mock API built from real `bugtime` snapshots; see
+[dashboard/README.md](dashboard/README.md) for what is simulated and how to point it at API Gateway.
+
+![Dashboard](dashboard/preview.png)
 
 ## Run the tests (no AWS account needed)
 

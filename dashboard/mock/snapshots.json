@@ -1,0 +1,1917 @@
+{
+ "generated_at": "2026-12-17T14:30:00.000Z",
+ "bugtime_lib": "0.1.0",
+ "snapshots": [
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA266X00ZC9N68T7QSE40QXA",
+    "captured_at": "2026-12-17T14:24:00.000Z",
+    "expires_at": 1798122240,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "6c7bf6cd9fa149a8",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-CreateOrder",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /orders",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /orders",
+      "rawPath": "/orders",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /orders",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/orders",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"order_id\": \"PWC-2748-45875\", \"status\": \"CONFIRMED\", \"currency\": \"INR\", \"items\": [{\"sku\": \"WINTER-KURTA-42\", \"name\": \"Hmnczcisxz enats\", \"qty\": 1, \"price\": 2499, \"type\": \"apparel\"}, {\"sku\": \"SHAWL-PASH-01\", \"name\": \"Rstylguq ilstr\", \"qty\": 1, \"price\": 3899, \"type\": \"apparel\"}, {\"sku\": \"CHAI-MASALA-250\", \"name\": \"Lioujv lctx oac\", \"qty\": 2, \"price\": 180, \"type\": \"grocery\"}], \"customer\": {\"name\": \"Tbtgdf Qskg\", \"email\": \"sujnpk.uxtl@zrblpnr.in\", \"phone\": \"+91 90899 06621\", \"loyalty_id\": \"QPC-9266444\"}, \"payment\": {\"method\": \"nunn\", \"card_number\": \"4984 1700 8526 2080\", \"card_holder\": \"Tbtgdf Qskg\", \"upi_id\": \"lagpib.xxby@okhdfcbank\", \"amount\": 6758, \"captured\": true}, \"delivery\": {\"type\": \"pickup\", \"store\": \"Mqveczszkjg, Mylvghyzd\", \"slot\": \"Clcbr 1 ar 5 av\"}, \"note\": \"Dbtdzg tsmz eja sbhaf kd p ehih pik. Aqbw +91 90899 06621 nosyjv sjembb.\"}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "KeyError",
+     "message": "'shipping_address'",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 37
+      },
+      {
+       "file": "app.py",
+       "fn": "create_order",
+       "line": 19
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.customer.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.customer.loyalty_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.customer.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.customer.phone",
+       "rule": "name.phone",
+       "action": "faked",
+       "kind": "phone",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.slot",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.store",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.items.[].name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 3
+      },
+      {
+       "path": "body.note",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.order_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_holder",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_number",
+       "rule": "name.card",
+       "action": "faked",
+       "kind": "card",
+       "count": 1
+      },
+      {
+       "path": "body.payment.method",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.upi_id",
+       "rule": "name.upi",
+       "action": "faked",
+       "kind": "upi",
+       "count": 1
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 36,
+      "dropped": 2,
+      "truncated": 2,
+      "faked": 19
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/17/01MA266X00ZC9N68T7QSE40QXA.json.gz",
+    "size_bytes": 1840,
+    "function": "orders-api-CreateOrder",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 700
+   },
+   "group": {
+    "state": "open",
+    "count_total": 14,
+    "count_captured": 5,
+    "first_seen": "2026-12-16T11:00:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-17T14:26:54.000Z",
+     "user": "tirup",
+     "outcome": "reproduced",
+     "duration_ms": 1840,
+     "likely_causes": [],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "6c7bf6cd9fa149a8",
+     "observed_signature": "6c7bf6cd9fa149a8",
+     "observed_error": "KeyError"
+    }
+   ]
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA246T7034AP7HH06XB951GW",
+    "captured_at": "2026-12-17T13:49:00.000Z",
+    "expires_at": 1798120140,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "d5b84fb48637988a",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-RegisterUser",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /users",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /users",
+      "rawPath": "/users",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /users",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/users",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"name\": \"Ygogv Rvpnlstz\", \"email\": \"hdsqr.vxzviidk@nixzinc.in\", \"phone\": \"+91 92755 73943\", \"address\": {\"line1\": \"Clwh 254, Zescasrp Mcdzuhxed\", \"city\": \"Bysf\", \"pincode\": \"179263\"}, \"dob\": \"1997-09-08\", \"pan\": \"IJBDZ5161F\", \"aadhaar\": \"8649 4851 7367\", \"marketing_opt_in\": true, \"referral\": null}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "ValueError",
+     "message": "invalid literal for int() with base 10: '+91 98211 31258'",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 41
+      },
+      {
+       "file": "app.py",
+       "fn": "register_user",
+       "line": 24
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.aadhaar",
+       "rule": "name.aadhaar",
+       "action": "faked",
+       "kind": "aadhaar",
+       "count": 1
+      },
+      {
+       "path": "body.address.city",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.address.line1",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.address.pincode",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.dob",
+       "rule": "name.date",
+       "action": "faked",
+       "kind": "date",
+       "count": 1
+      },
+      {
+       "path": "body.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.pan",
+       "rule": "name.pan",
+       "action": "faked",
+       "kind": "pan",
+       "count": 1
+      },
+      {
+       "path": "body.password",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "body.phone",
+       "rule": "name.phone",
+       "action": "faked",
+       "kind": "phone",
+       "count": 1
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "error.message",
+       "rule": "message",
+       "action": "faked",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 21,
+      "dropped": 3,
+      "truncated": 2,
+      "faked": 14
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/17/01MA246T7034AP7HH06XB951GW.json.gz",
+    "size_bytes": 1575,
+    "function": "orders-api-RegisterUser",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 837
+   },
+   "group": {
+    "state": "open",
+    "count_total": 9,
+    "count_captured": 4,
+    "first_seen": "2026-12-16T18:01:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-17T13:54:02.000Z",
+     "user": "tirup",
+     "outcome": "reproduced",
+     "duration_ms": 1620,
+     "likely_causes": [],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "d5b84fb48637988a",
+     "observed_signature": "d5b84fb48637988a",
+     "observed_error": "ValueError"
+    }
+   ]
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA1ZSTG0DH57GSEXKTW753CS",
+    "captured_at": "2026-12-17T12:32:00.000Z",
+    "expires_at": 1798115520,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "01a78da0c1b63adc",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-GetDiscount",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "GET",
+     "route": "GET /discount",
+     "event": {
+      "version": "2.0",
+      "routeKey": "GET /discount",
+      "rawPath": "/discount",
+      "rawQueryString": "qty=0&code=LRINQZ37",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "GET /discount",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "GET",
+        "path": "/discount",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": null,
+      "isBase64Encoded": false,
+      "queryStringParameters": {
+       "qty": "0",
+       "code": "LRINQZ37"
+      }
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "ZeroDivisionError",
+     "message": "division by zero",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 43
+      },
+      {
+       "file": "app.py",
+       "fn": "discount",
+       "line": 30
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "query.code",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 2
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 21,
+      "faked": 6,
+      "dropped": 2,
+      "truncated": 2
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/17/01MA1ZSTG0DH57GSEXKTW753CS.json.gz",
+    "size_bytes": 1276,
+    "function": "orders-api-GetDiscount",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 974
+   },
+   "group": {
+    "state": "regressed",
+    "count_total": 23,
+    "count_captured": 6,
+    "first_seen": "2026-12-14T11:20:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-17T12:40:08.000Z",
+     "user": "dhruv",
+     "outcome": "reproduced",
+     "duration_ms": 1310,
+     "likely_causes": [],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "01a78da0c1b63adc",
+     "observed_signature": "01a78da0c1b63adc",
+     "observed_error": "ZeroDivisionError"
+    }
+   ]
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA1X03D0VY86CC6J8PSX76NB",
+    "captured_at": "2026-12-17T11:43:00.000Z",
+    "expires_at": 1798112580,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "d625aaae81bd2df7",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-ApplyCoupon",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /orders/apply-coupon",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /orders/apply-coupon",
+      "rawPath": "/orders/apply-coupon",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /orders/apply-coupon",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/orders/apply-coupon",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"cart_id\": \"RNBB-97g8c8\", \"customer\": {\"name\": \"Pnymy Qbbk\", \"email\": \"fdyjs.ghwn@igwsrlc.in\", \"phone\": \"+91 97715 66079\"}, \"items\": [{\"sku\": \"SWEATER-WOOL-M\", \"name\": \"Txvh funs spgq\", \"qty\": 2, \"price\": 1599, \"type\": \"apparel\"}, {\"sku\": \"SOCKS-THERM-3\", \"name\": \"Iqpehwu ybvqn (7 mhxs)\", \"qty\": 1, \"price\": 349, \"type\": \"apparel\"}], \"total\": 3547, \"coupon\": {\"code\": null, \"campaign\": \"czrzyh-cbpw\", \"source\": \"gcwetuhwl-scydn\"}, \"address\": {\"line1\": \"44, Mywg Tziu\", \"city\": \"Lkybpu\", \"pincode\": \"741722\"}}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "KeyError",
+     "message": "'coupon_code'",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 45
+      },
+      {
+       "file": "app.py",
+       "fn": "apply_coupon",
+       "line": 57
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.address.city",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.address.line1",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.address.pincode",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.cart_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.coupon.campaign",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.coupon.source",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.customer.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.customer.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.customer.phone",
+       "rule": "name.phone",
+       "action": "faked",
+       "kind": "phone",
+       "count": 1
+      },
+      {
+       "path": "body.items.[].name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 2
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 29,
+      "dropped": 2,
+      "truncated": 2,
+      "faked": 15
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/17/01MA1X03D0VY86CC6J8PSX76NB.json.gz",
+    "size_bytes": 1633,
+    "function": "orders-api-ApplyCoupon",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 1111
+   },
+   "group": {
+    "state": "open",
+    "count_total": 3,
+    "count_captured": 2,
+    "first_seen": "2026-12-17T08:37:00.000Z"
+   },
+   "replays": []
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA1MRDX0RSRRHCZJGDJ5X790",
+    "captured_at": "2026-12-17T09:19:00.000Z",
+    "expires_at": 1798103940,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "f921e2068e9ee3a9",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-Checkout",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /checkout",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /checkout",
+      "rawPath": "/checkout",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /checkout",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/checkout",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"cart_id\": \"PUOA-45tu08\", \"customer\": {\"name\": \"Npqgx Vsqbj\", \"email\": \"rdkws.zbxjh@wstmlbc.in\", \"phone\": \"+91 91517 21250\"}, \"payment\": {\"method\": \"ppx\", \"upi_id\": \"hzbav.uturm@ybl\", \"card_number\": \"5162 9827 0997 9829\", \"amount\": 8998, \"emi\": {\"bank\": \"HHUB\", \"tenure_months\": 3}}, \"shipping_address\": {\"line1\": \"H-57, Pfmremg Xhscqha PF\", \"city\": \"Aon Olalx\", \"pincode\": \"342633\"}, \"items\": [{\"sku\": \"JACKET-DOWN-XL\", \"name\": \"Vsnt npoynd\", \"qty\": 1, \"price\": 8998, \"type\": \"apparel\"}]}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "TimeoutError",
+     "message": "Task timed out after 15.00 seconds",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 47
+      },
+      {
+       "file": "app.py",
+       "fn": "confirm_payment",
+       "line": 72
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.cart_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.customer.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.customer.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.customer.phone",
+       "rule": "name.phone",
+       "action": "faked",
+       "kind": "phone",
+       "count": 1
+      },
+      {
+       "path": "body.items.[].name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_number",
+       "rule": "name.card",
+       "action": "faked",
+       "kind": "card",
+       "count": 1
+      },
+      {
+       "path": "body.payment.emi.bank",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.method",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.upi_id",
+       "rule": "name.upi",
+       "action": "faked",
+       "kind": "upi",
+       "count": 1
+      },
+      {
+       "path": "body.shipping_address.city",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.shipping_address.line1",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "body.shipping_address.pincode",
+       "rule": "name.address",
+       "action": "faked",
+       "kind": "address",
+       "count": 1
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 25,
+      "dropped": 2,
+      "truncated": 2,
+      "faked": 16
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/17/01MA1MRDX0RSRRHCZJGDJ5X790.json.gz",
+    "size_bytes": 1679,
+    "function": "orders-api-Checkout",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 1248
+   },
+   "group": {
+    "state": "open",
+    "count_total": 6,
+    "count_captured": 3,
+    "first_seen": "2026-12-16T23:43:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-17T09:28:00.000Z",
+     "user": "tirup",
+     "outcome": "different_error",
+     "duration_ms": 1280,
+     "likely_causes": [
+      "unrecorded_dependency"
+     ],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "f921e2068e9ee3a9",
+     "observed_signature": "9c41d0ae7b2f5e18",
+     "observed_error": "ConnectionError"
+    }
+   ]
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01M9WYAJY0T74R2500GFEMM43P",
+    "captured_at": "2026-12-15T13:30:00.000Z",
+    "expires_at": 1797946200,
+    "service": "orders-api",
+    "env": "prod",
+    "signature": "aa82bed9eebaa073",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-CreateOrder",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /orders",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /orders",
+      "rawPath": "/orders",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /orders",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/orders",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"order_id\": \"PWC-2748-45875\", \"status\": \"CONFIRMED\", \"currency\": \"INR\", \"items\": [{\"sku\": \"WINTER-KURTA-42\", \"name\": \"Hmnczcisxz enats\", \"qty\": 1, \"price\": 2499, \"type\": \"apparel\"}, {\"sku\": \"SHAWL-PASH-01\", \"name\": \"Rstylguq ilstr\", \"qty\": 1, \"price\": 3899, \"type\": \"apparel\"}, {\"sku\": \"CHAI-MASALA-250\", \"name\": \"Lioujv lctx oac\", \"qty\": 2, \"price\": 180, \"type\": \"grocery\"}], \"customer\": {\"name\": \"Lfwgu Nfyadnyl\", \"email\": \"vswro.l@rzjrpas.in\"}, \"payment\": {\"method\": \"nunn\", \"card_number\": \"4984 1700 8526 2080\", \"card_holder\": \"Tbtgdf Qskg\", \"upi_id\": \"lagpib.xxby@okhdfcbank\", \"amount\": 6758, \"captured\": true}, \"delivery\": {\"type\": \"pickup\", \"store\": \"Mqveczszkjg, Mylvghyzd\", \"slot\": \"Clcbr 1 ar 5 av\"}, \"note\": \"Dbtdzg tsmz eja sbhaf kd p ehih pik. Aqbw +91 90899 06621 nosyjv sjembb.\"}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "TypeError",
+     "message": "'NoneType' object is not subscriptable",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 38
+      },
+      {
+       "file": "app.py",
+       "fn": "reserve_stock",
+       "line": 51
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "prod"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.customer.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.customer.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.slot",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.store",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.items.[].name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 3
+      },
+      {
+       "path": "body.note",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.order_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_holder",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_number",
+       "rule": "name.card",
+       "action": "faked",
+       "kind": "card",
+       "count": 1
+      },
+      {
+       "path": "body.payment.method",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.upi_id",
+       "rule": "name.upi",
+       "action": "faked",
+       "kind": "upi",
+       "count": 1
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 36,
+      "dropped": 2,
+      "truncated": 2,
+      "faked": 17
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/prod/2026/12/15/01M9WYAJY0T74R2500GFEMM43P.json.gz",
+    "size_bytes": 1814,
+    "function": "orders-api-CreateOrder",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 1385
+   },
+   "group": {
+    "state": "resolved",
+    "count_total": 7,
+    "count_captured": 3,
+    "first_seen": "2026-12-12T17:30:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-15T13:32:35.000Z",
+     "user": "dhruv",
+     "outcome": "reproduced",
+     "duration_ms": 1690,
+     "likely_causes": [],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "aa82bed9eebaa073",
+     "observed_signature": "aa82bed9eebaa073",
+     "observed_error": "TypeError"
+    }
+   ]
+  },
+  {
+   "snapshot": {
+    "schema_version": 1,
+    "snapshot_id": "01MA05AFP0KMBZF0FND6JTDKQK",
+    "captured_at": "2026-12-16T19:30:00.000Z",
+    "expires_at": 1798054200,
+    "service": "orders-api",
+    "env": "staging",
+    "signature": "6c7bf6cd9fa149a8",
+    "app": {
+     "version": "git:4e1b9c2",
+     "bugtime_lib": "0.1.0"
+    },
+    "runtime": {
+     "function": "orders-api-staging-CreateOrder",
+     "fn_version": "$LATEST",
+     "memory_mb": 256,
+     "runtime": "AWS_Lambda_python3.13",
+     "python": "3.13.14",
+     "arch": "arm64",
+     "region": "ap-south-1"
+    },
+    "request": {
+     "event_type": "apigw_v2",
+     "method": "POST",
+     "route": "POST /orders",
+     "event": {
+      "version": "2.0",
+      "routeKey": "POST /orders",
+      "rawPath": "/orders",
+      "rawQueryString": "",
+      "headers": {
+       "content-type": "application/json",
+       "accept": "application/json",
+       "accept-encoding": "gzip, br",
+       "user-agent": "Mozilla/5.0",
+       "x-forwarded-for": "10.86.156.209, 10.37.133.27",
+       "host": "abc123.execute-api.ap-south-1.amazonaws.com"
+      },
+      "requestContext": {
+       "accountId": "482913740561",
+       "apiId": "abc123",
+       "domainName": "abc123.execute-api.ap-south-1.amazonaws.com",
+       "requestId": "Kq1x-req-1",
+       "routeKey": "POST /orders",
+       "stage": "$default",
+       "time": "17/Dec/2026:14:24:00 +0000",
+       "timeEpoch": 1797517440000,
+       "http": {
+        "method": "POST",
+        "path": "/orders",
+        "protocol": "HTTP/1.1",
+        "sourceIp": "10.86.156.209",
+        "userAgent": "Mozilla/5.0"
+       },
+       "authorizer": {
+        "jwt": {
+         "claims": {
+          "email": "pxzeg.hbyxxt@ufqng.com",
+          "sub": "pqwy-385"
+         }
+        }
+       }
+      },
+      "body": "{\"order_id\": \"PWC-2748-45875\", \"status\": \"CONFIRMED\", \"currency\": \"INR\", \"items\": [{\"sku\": \"WINTER-KURTA-42\", \"name\": \"Hmnczcisxz enats\", \"qty\": 1, \"price\": 2499, \"type\": \"apparel\"}, {\"sku\": \"SHAWL-PASH-01\", \"name\": \"Rstylguq ilstr\", \"qty\": 1, \"price\": 3899, \"type\": \"apparel\"}, {\"sku\": \"CHAI-MASALA-250\", \"name\": \"Lioujv lctx oac\", \"qty\": 2, \"price\": 180, \"type\": \"grocery\"}], \"customer\": {\"name\": \"Tbtgdf Qskg\", \"email\": \"sujnpk.uxtl@zrblpnr.in\", \"phone\": \"+91 90899 06621\", \"loyalty_id\": \"QPC-9266444\"}, \"payment\": {\"method\": \"nunn\", \"card_number\": \"4984 1700 8526 2080\", \"card_holder\": \"Tbtgdf Qskg\", \"upi_id\": \"lagpib.xxby@okhdfcbank\", \"amount\": 6758, \"captured\": true}, \"delivery\": {\"type\": \"pickup\", \"store\": \"Mqveczszkjg, Mylvghyzd\", \"slot\": \"Clcbr 1 ar 5 av\"}, \"note\": \"Dbtdzg tsmz eja sbhaf kd p ehih pik. Aqbw +91 90899 06621 nosyjv sjembb.\"}",
+      "isBase64Encoded": false
+     },
+     "truncated": false
+    },
+    "error": {
+     "type": "KeyError",
+     "message": "'shipping_address'",
+     "frames": [
+      {
+       "file": "app.py",
+       "fn": "handler",
+       "line": 37
+      },
+      {
+       "file": "app.py",
+       "fn": "create_order",
+       "line": 19
+      }
+     ],
+     "handled_status": null
+    },
+    "environment": {
+     "values": {
+      "LOG_LEVEL": "INFO",
+      "STAGE": "staging"
+     },
+     "names_only": [
+      "AWS_EXECUTION_ENV",
+      "AWS_REGION",
+      "DB_URL",
+      "POWERTOOLS_TRACE_DISABLED",
+      "STRIPE_SECRET_KEY"
+     ]
+    },
+    "limits": {
+     "daily_cap": 1000,
+     "dedupe_window_seconds": 300
+    },
+    "dependencies": [],
+    "redaction": {
+     "ruleset_version": "2026.12.1",
+     "fired": [
+      {
+       "path": "body.customer.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "body.customer.loyalty_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.customer.name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 1
+      },
+      {
+       "path": "body.customer.phone",
+       "rule": "name.phone",
+       "action": "faked",
+       "kind": "phone",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.slot",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.delivery.store",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.items.[].name",
+       "rule": "name.name",
+       "action": "faked",
+       "kind": "name",
+       "count": 3
+      },
+      {
+       "path": "body.note",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.order_id",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_holder",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.card_number",
+       "rule": "name.card",
+       "action": "faked",
+       "kind": "card",
+       "count": 1
+      },
+      {
+       "path": "body.payment.method",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "body.payment.upi_id",
+       "rule": "name.upi",
+       "action": "faked",
+       "kind": "upi",
+       "count": 1
+      },
+      {
+       "path": "cookies",
+       "rule": "secret.cookie",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.authorization",
+       "rule": "secret.name",
+       "action": "dropped",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.user-agent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      },
+      {
+       "path": "headers.x-forwarded-for",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.email",
+       "rule": "name.email",
+       "action": "faked",
+       "kind": "email",
+       "count": 1
+      },
+      {
+       "path": "requestContext.authorizer.jwt.claims.sub",
+       "rule": "default.string",
+       "action": "faked",
+       "kind": "string",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.sourceIp",
+       "rule": "name.ip",
+       "action": "faked",
+       "kind": "ip",
+       "count": 1
+      },
+      {
+       "path": "requestContext.http.userAgent",
+       "rule": "header.user_agent",
+       "action": "truncated",
+       "kind": null,
+       "count": 1
+      }
+     ],
+     "counts": {
+      "kept": 36,
+      "dropped": 2,
+      "truncated": 2,
+      "faked": 19
+     },
+     "truncated": false
+    }
+   },
+   "index": {
+    "s3_bucket": "bugtime-snapshots-482913740561-ap-south-1",
+    "s3_key": "snapshots/orders-api/staging/2026/12/16/01MA05AFP0KMBZF0FND6JTDKQK.json.gz",
+    "size_bytes": 1851,
+    "function": "orders-api-staging-CreateOrder",
+    "arch": "arm64",
+    "alerted": true,
+    "indexed_after_ms": 1522
+   },
+   "group": {
+    "state": "open",
+    "count_total": 4,
+    "count_captured": 2,
+    "first_seen": "2026-12-15T13:00:00.000Z"
+   },
+   "replays": [
+    {
+     "at": "2026-12-16T19:37:00.000Z",
+     "user": "dhruv",
+     "outcome": "reproduced",
+     "duration_ms": 1510,
+     "likely_causes": [],
+     "cli_version": "0.1.0",
+     "local_git_sha": "4e1b9c2",
+     "expected_signature": "6c7bf6cd9fa149a8",
+     "observed_signature": "6c7bf6cd9fa149a8",
+     "observed_error": "KeyError"
+    }
+   ]
+  }
+ ]
+}
