@@ -7,7 +7,7 @@ Personal data is masked inside the app before anything is stored.
 - Design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - First time on AWS? [`docs/AWS_SETUP.md`](docs/AWS_SETUP.md) — account → deploy → replay, step by step.
 
-## What's in here
+# What's in here
 
 ```
 src/bugtime/
