@@ -1,0 +1,7 @@
+{
+  "app": "uv run --group infra python app.py",
+  "context": {
+    "alert_email": "",
+    "dev_mode": "true"
+  }
+}

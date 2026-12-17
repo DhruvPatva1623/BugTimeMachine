@@ -1,0 +1,39 @@
+[project]
+name = "bugtime"
+version = "0.1.0"
+description = "Bug Time Machine: capture sanitized snapshots of failed Lambda requests and replay them locally."
+readme = "README.md"
+requires-python = ">=3.11"
+# The capture library has no hard dependencies: boto3 is already present in the
+# AWS Lambda Python runtime. Install the extras for local use.
+dependencies = []
+
+[project.optional-dependencies]
+aws = ["boto3>=1.34"]
+cli = ["boto3>=1.34", "click>=8.1"]
+
+[project.scripts]
+bugtime = "bugtime.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "boto3>=1.34",
+    "click>=8.1",
+    "moto[s3,dynamodb,sns,sqs,secretsmanager]>=5.0",
+]
+infra = [
+    "aws-cdk-lib>=2.170.0",
+    "constructs>=10.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bugtime"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

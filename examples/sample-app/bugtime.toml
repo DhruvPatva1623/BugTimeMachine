@@ -1,0 +1,7 @@
+# Read by the `bugtime` CLI when run from this folder.
+[bugtime]
+service = "sample-orders"
+env = "demo"
+
+[bugtime.redaction]
+safe_fields = ["items[].sku"]

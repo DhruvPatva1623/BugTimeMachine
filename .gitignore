@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# CDK / SAM
+infra/cdk.out/
+.aws-sam/
+examples/sample-app/.aws-sam/
+examples/sample-app/src/bugtime/
+
+# Local replay workspace: contains downloaded snapshots. Never commit.
+.bugtime/

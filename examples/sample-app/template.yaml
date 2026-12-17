@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Bug Time Machine sample app - an orders API with planted bugs.
+
+# Values come from the BugtimeStack outputs. scripts/deploy.ps1 fills them in for you.
+Parameters:
+  BugtimeBucket:
+    Type: String
+  BugtimeKmsKeyArn:
+    Type: String
+  BugtimeSaltSecretArn:
+    Type: String
+  BugtimeCapturePolicyArn:
+    Type: String
+  AppVersion:
+    Type: String
+    Default: dev
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 10
+    MemorySize: 256
+    Environment:
+      # Every variable the replay may override must be declared here (SAM only
+      # passes through variables that exist in the template).
+      Variables:
+        STAGE: demo
+        BUGTIME_BUCKET: !Ref BugtimeBucket
+        BUGTIME_KMS_KEY_ID: !Ref BugtimeKmsKeyArn
+        BUGTIME_SALT_SECRET_ARN: !Ref BugtimeSaltSecretArn
+        BUGTIME_APP_VERSION: !Ref AppVersion
+        BUGTIME_MODE: capture
+        BUGTIME_ENABLED: "true"
+
+Resources:
+  OrdersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Policies:
+        - !Ref BugtimeCapturePolicyArn
+      Events:
+        CreateOrder:
+          Type: HttpApi
+          Properties: {Path: /orders, Method: POST}
+        RegisterUser:
+          Type: HttpApi
+          Properties: {Path: /users, Method: POST}
+        Discount:
+          Type: HttpApi
+          Properties: {Path: /discount, Method: GET}
+        Health:
+          Type: HttpApi
+          Properties: {Path: /health, Method: GET}
+
+  OrdersFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${OrdersFunction}
+      RetentionInDays: 7
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com

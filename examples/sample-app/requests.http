@@ -1,0 +1,17 @@
+# Trigger the planted bugs. Replace {{api}} with the ApiUrl output, or use scripts/trigger-bugs.ps1.
+
+### KeyError: pickup order without shipping_address
+POST {{api}}/orders
+Content-Type: application/json
+
+{"customer": {"name": "Priya Sharma", "email": "priya.sharma@gmail.com"},
+ "items": [{"sku": "SKU-1", "price": 499, "qty": 2}], "pickup": true}
+
+### ValueError: phone with country code
+POST {{api}}/users
+Content-Type: application/json
+
+{"name": "Rahul Verma", "email": "rahul@example.org", "phone": "+91 98765 43210"}
+
+### ZeroDivisionError
+GET {{api}}/discount?qty=0
