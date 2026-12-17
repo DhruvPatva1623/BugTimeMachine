@@ -96,6 +96,24 @@ def test_test_add_writes_fixture_and_test(tmp_path, snapshot):
     assert "from app import handler" in (tmp_path / "tests/bugtime/test_bugtime_snapshots.py").read_text()
 
 
+def test_list_json_output(tmp_path, monkeypatch):
+    class FakeStore:
+        def list_recent(self, service, env, limit):
+            return [{"snapshot_id": "S1", "error_type": "KeyError", "route": "POST /orders",
+                     "status": "new", "signature": "abc", "expires_at": 9999999999}]
+
+        def list_signatures(self, service, env, limit):
+            return [{"signature": "abc", "state": "open", "count_total": 3}]
+
+    monkeypatch.setattr("bugtime.cli.main._store", lambda settings: FakeStore())
+    monkeypatch.setenv("BUGTIME_TABLE", "bugtime")
+    for args, key in (([], "snapshot_id"), (["--by-signature"], "count_total")):
+        result = CliRunner().invoke(cli, ["--project-dir", str(tmp_path), "list", "--service", "orders-api",
+                                          "--env", "prod", "--json", *args])
+        assert result.exit_code == 0, result.output
+        assert json.loads(result.output)[0][key] in ("S1", 3)
+
+
 def test_rules_test_command(tmp_path):
     payload = tmp_path / "p.json"
     payload.write_text(json.dumps({"email": "priya@gmail.com", "status": "PAID"}), encoding="utf-8")
