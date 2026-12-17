@@ -2,7 +2,7 @@
 
     bugtime init --stack BugtimeStack          # read table/bucket from your deployed stack
     bugtime doctor                             # check AWS login, SAM, Finch/Docker
-    bugtime list [--by-signature]              # recent crashes
+    bugtime list [--by-signature] [--json]     # recent crashes
     bugtime show <id>                          # metadata, redaction manifest, replay history
     bugtime replay <id>                        # reproduce locally
     bugtime test add <id> --handler app:handler
@@ -130,8 +130,9 @@ def doctor(ctx: click.Context) -> None:
 @click.option("--env", "env_name", default=None)
 @click.option("--limit", default=20, show_default=True)
 @click.option("--by-signature", is_flag=True, help="Group by error signature.")
+@click.option("--json", "as_json", is_flag=True, help="Print rows as JSON (for scripts and dashboards).")
 @click.pass_context
-def list_cmd(ctx, service, env_name, limit, by_signature) -> None:
+def list_cmd(ctx, service, env_name, limit, by_signature, as_json) -> None:
     """List recent crashes."""
     settings: CliSettings = ctx.obj["settings"]
     service = service or settings.service
@@ -139,6 +140,10 @@ def list_cmd(ctx, service, env_name, limit, by_signature) -> None:
     if not service or not env_name:
         raise click.ClickException("Pass --service and --env (or set them in bugtime.toml).")
     store = _store(settings)
+    if as_json:
+        rows = (store.list_signatures if by_signature else store.list_recent)(service, env_name, limit)
+        click.echo(json.dumps(rows, default=str))
+        return
     if by_signature:
         rows = store.list_signatures(service, env_name, limit)
         _table([[r.get("signature"), r.get("state"), r.get("count_total"), r.get("error_type"),
